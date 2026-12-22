@@ -21,7 +21,8 @@ COUNTIES = ["Beaver", "Box Elder", "Cache", "Carbon", "Daggett", "Davis", "Duche
             "Piute", "Rich", "Salt Lake", "San Juan", "Sanpete", "Sevier", "Summit",
             "Tooele", "Uintah", "Utah", "Wasatch", "Washington", "Wayne", "Weber"]
 STATUSES = ["Identified", "In Progress", "Implemented", "Not implemented"]
-SITE_COLS = ["Report number", "County", "Assessment date"]
+SURVEY = "Implementation survey complete?"
+SITE_COLS = ["Report number", "County", "Assessment date", SURVEY]
 REC_COLS = ["Report number", "Recommendation", "Measure type", "Status", "Gas savings (MMBtu/yr)",
             "Electric savings (kWh/yr)", "Cost savings ($/yr)", "Implementation cost ($)"]
 MONEY_COLS = REC_COLS[4:]
@@ -116,7 +117,10 @@ def build(wb, cfg):
             fix.append(f"{w}: County is not a Utah county")
         if not y or not 2000 <= y <= 2100:
             fix.append(f"{w}: Assessment date is not a date like 9/30/2026")
-        sites[rid] = {"county": c, "year": y, "row": n, "id": len(sites)}
+        survey = text(r[SURVEY]).lower()
+        if survey not in ("y", "yes", "n", "no", ""):
+            fix.append(f"{w}: '{SURVEY}' must be Y or N")
+        sites[rid] = {"county": c, "year": y, "row": n, "id": len(sites), "surveyed": survey in ("y", "yes")}
 
     seen, used = {}, set()
     for n, r in table(wb, "Recommendations", REC_COLS + CO2_COLS + NOX_COLS):
@@ -127,8 +131,7 @@ def build(wb, cfg):
             fix.append(f"{w}: this report number is not on the Assessments tab")
         if st is None:
             fix.append(f"{w}: Status must be one of {', '.join(STATUSES)}")
-        name = text(r["Recommendation"])
-        if not name:
+        if not text(r["Recommendation"]):
             fix.append(f"{w}: Recommendation is empty")
         kind = text(r["Measure type"])
         if not kind:
@@ -153,8 +156,13 @@ def build(wb, cfg):
         if site is None:
             continue
         used.add(rid)
+        if site["surveyed"] and st == "Identified":
+            check.append(f"{w}: survey is Y but Status is still Identified")
+        if not site["surveyed"] and st in ("Implemented", "In Progress", "Not implemented"):
+            check.append(f"{w}: Status is {st} but the survey isn't marked Y, so it doesn't count as followed up")
         recs.append({"site": site["id"], "year": site["year"], "county": site["county"], "status": st,
-                     "type": kind or "Process and other", "name": name[:1].upper() + name[1:],
+                     "surveyed": site["surveyed"],
+                     "type": kind or "Process and other",
                      "gas": round(gas), "kwh": round(kwh), "cost": round(cost),
                      "impl": None if impl is None else round(impl),
                      "co2": round(co2 / 2000, 2), "nox": round(nox, 2)})

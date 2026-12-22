@@ -157,7 +157,7 @@
         .card h2 { font-size: 1.15em; margin: 0 0 var(--space-xs); }
         .sub { font-size: 0.88em; color: var(--mid-grey); margin-bottom: var(--space-md); }
         .controls button { padding: 10px 16px; font: inherit; font-size: 0.95em; background: var(--white); border: 1px solid #ccc; border-radius: 6px; cursor: pointer; }
-        .controls button:hover, .more:hover { border-color: var(--mid-grey); }
+        .controls button:hover { border-color: var(--mid-grey); }
         button:focus-visible { outline: 3px solid rgba(204, 0, 0, 0.35); }
 
         /* Totals */
@@ -169,6 +169,7 @@
         .hero b { display: block; font-size: 2.6em; line-height: 1.15; }
         .hero.lead b { color: var(--utah-red); }
         .hero span { color: var(--mid-grey); }
+        .hero p { margin-top: var(--space-sm); font-size: 0.92em; color: var(--mid-grey); }
         .track { height: 8px; margin-top: var(--space-md); background: #f0d4d4; border-radius: 4px; overflow: hidden; }
         .track div { height: 100%; min-width: 2px; background: var(--utah-red); }
         .tiles-note { font-size: 0.92em; margin-bottom: var(--space-sm); }
@@ -183,14 +184,10 @@
         th, td { padding: 8px; text-align: right; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
         th:first-child, td:first-child { text-align: left; padding-left: 0; }
         th { font-size: 0.88em; color: var(--mid-grey); vertical-align: bottom; }
-        th button { all: unset; cursor: pointer; }
-        th button:hover, th button:focus-visible { text-decoration: underline; }
-        td.txt, th.txt { text-align: left; }
         .bar-cell { width: 34%; text-align: left; }
         .bar { height: 14px; background: var(--utah-red); border-radius: 0 4px 4px 0; min-width: 0; }
         tbody tr:hover { background: #fafafa; }
         .scroll { overflow-x: auto; }
-        .more { margin-top: var(--space-md); padding: 8px 14px; font: inherit; font-size: 0.9em; background: var(--white); border: 1px solid #ccc; border-radius: 6px; cursor: pointer; }
         .empty { padding: var(--space-xl) 0; color: var(--mid-grey); }
         .footer { text-align: center; padding: var(--space-lg); color: var(--mid-grey); font-size: 0.85em; }
 
@@ -250,8 +247,6 @@
         <section class="card"><h2 id="mapTitle">By county</h2><p class="sub">Grey counties have no data for these filters.</p><div id="utahMap"></div></section>
         <section class="card"><h2 id="typeTitle">By measure type</h2><p class="sub">Payback is total cost divided by total yearly savings.</p><div class="scroll" id="types"></div></section>
     </div>
-    <section class="card"><h2>Recommendations</h2><p class="sub" id="recSub"></p><div class="scroll" id="recs"></div><button class="more" id="more" type="button" hidden></button></section>
-
     <footer class="footer">Sheet last checked: <span id="checked"></span><br>
         Savings are engineering estimates. Each recommendation is evaluated on its own, so savings can overlap when several are done at one site.</footer>
 </div>
@@ -277,21 +272,19 @@
         const b = a.filter(r => r.impl !== null), s = sum(b, "cost");
         return b.length && s > 0 ? sum(b, "impl") / s : null;
     }
-    let ALL = [], rows = [], match = [], sort = { key: null, dir: -1 }, open = false;
+    let ALL = [], rows = [], match = [];
 
     fetch("site_data.json", { cache: "no-cache" })
         .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(d => {
             ALL = d.recs;
-            ALL.forEach(r => r.pay = payback([r]));
             document.title = $("title").textContent = d.title;
             $("subtitle").textContent = d.subtitle;
             $("checked").textContent = new Date(d.checked + "T12:00").toLocaleDateString("en-US", { dateStyle: "long" });
             const fill = (id, key, cmp) => [...new Set(ALL.map(r => r[key]))].sort(cmp).forEach(v => $(id).add(new Option(v, v)));
             fill("fYear", "year", (a, b) => b - a); fill("fCounty", "county"); fill("fType", "type");
-            ["fMetric", "fYear", "fCounty", "fStatus", "fType"].forEach(id => $(id).onchange = () => { open = false; sort.key = null; render(); });
-            $("reset").onclick = () => { document.querySelectorAll(".controls select").forEach(s => s.selectedIndex = 0); open = false; sort.key = null; render(); };
-            $("more").onclick = () => { open = !open; renderRecs(); };
+            ["fMetric", "fYear", "fCounty", "fStatus", "fType"].forEach(id => $(id).onchange = render);
+            $("reset").onclick = () => { document.querySelectorAll(".controls select").forEach(s => s.selectedIndex = 0); render(); };
             render();
         })
         .catch(e => { console.error(e); $("tiles").innerHTML = '<div class="tile">The data could not be loaded.</div>'; });
@@ -300,20 +293,26 @@
         const y = $("fYear").value, c = $("fCounty").value, s = $("fStatus").value, t = $("fType").value;
         match = ALL.filter(r => (!y || r.year == y) && (!c || r.county === c) && (!t || r.type === t));
         rows = s ? match.filter(r => r.status === s) : match;
-        renderTiles(); renderTypes(); renderRecs(); renderMap();
+        renderTiles(); renderTypes(); renderMap();
     }
 
     function renderTiles() {
         const tile = (v, l, c = "") => `<div class="tile ${c}"><b>${v}</b><span>${l}</span></div>`;
-        const st = $("fStatus").value, total = sum(match, "cost"), done = match.filter(r => r.status === "Implemented"), got = sum(done, "cost");
-        const pct = total > 0 ? got / total * 100 : 0;
+        const st = $("fStatus").value, count = a => new Set(a.map(r => r.site)).size;
+        // Implementation is only known where the follow-up survey is done, so compare within those facilities
+        const asked = match.filter(r => r.surveyed), found = sum(asked, "cost");
+        const got = sum(asked.filter(r => r.status === "Implemented"), "cost");
+        const pct = found > 0 ? got / found * 100 : 0, all = count(match), n = count(asked);
+        const share = pct > 0 && pct < 1 ? "Under 1" : pct.toFixed(0);
         $("heroes").innerHTML =
-            `<div class="hero lead"><b>${usd(total)}</b><span>total identified savings per year</span></div>
-             <div class="hero"><b>${usd(got)}</b><span>confirmed implemented so far, per year (${pct > 0 && pct < 1 ? "under 1" : pct.toFixed(0)}% of identified)</span>
-             <div class="track" aria-hidden="true"><div style="width:${Math.min(pct, 100)}%"></div></div></div>`;
+            `<div class="hero lead"><b>${usd(sum(match, "cost"))}</b><span>total identified savings per year</span></div>` +
+            (n ? `<div class="hero"><b>${usd(got)}</b><span>implemented savings per year</span>
+                <div class="track" aria-hidden="true"><div style="width:${Math.max(0, Math.min(pct, 100))}%"></div></div>
+                <p>${share}% of the ${usd(found)} identified at the ${n} of ${all} facilities we've followed up with</p></div>`
+               : `<div class="hero"><b>–</b><span>implemented savings per year</span><p>No follow-up surveys yet for ${all === 1 ? "this facility" : `these ${all} facilities`}</p></div>`);
         $("tilesNote").textContent = st ? `Figures below: ${st} only, ${usd(sum(rows, "cost"))} in savings per year.` : "";
         $("tiles").innerHTML =
-            tile(n0(new Set(rows.map(r => r.site)).size), "assessments") + tile(n0(rows.length), "recommendations") +
+            tile(n0(count(rows)), "assessments") + tile(n0(rows.length), "recommendations") +
             tile(usd(sum(rows, "impl")), "cost to implement") + tile(yrs(payback(rows)), "average payback") +
             tile(n0(sum(rows, "kwh")), "kWh per year") + tile(n0(sum(rows, "gas")), "MMBtu gas per year") +
             tile(n0(sum(rows, "co2")), "tons CO₂ per year") + tile(n0(sum(rows, "nox")), "lb NOₓ per year");
@@ -333,30 +332,6 @@
         $("types").innerHTML = g.length ? `<table><thead><tr><th>Measure type</th><th>Count</th><th class="bar-cell" aria-hidden="true"></th><th>${M[k].unit}</th><th>Payback</th></tr></thead><tbody>${
             g.map(x => `<tr><td>${esc(x.name)}</td><td>${x.n}</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="width:${Math.max(x.v, 0) / max * 100}%"></div></td><td>${show(k, x.v)}</td><td>${yrs(x.p)}</td></tr>`).join("")
         }</tbody></table>` : '<p class="empty">No recommendations match these filters.</p>';
-    }
-
-    function renderRecs() {
-        const metric = $("fMetric").value, key = sort.key || metric, dir = sort.key ? sort.dir : -1;
-        const cols = [["name", "Recommendation", 1], ["type", "Measure type", 1], ["county", "County", 1], ["year", "Year"], ["status", "Status", 1],
-            ["cost", "Savings"], ["impl", "Cost"], ["pay", "Payback"]];
-        if (metric !== "cost") cols.push([metric, `${M[metric].title} (${M[metric].unit})`]);
-        const sorted = [...rows].sort((a, b) => {
-            const x = a[key], z = b[key];
-            if (x === null || z === null) return (x === null) - (z === null);
-            return (typeof x === "string" ? x.localeCompare(z) : x - z) * dir;
-        });
-        const list = open ? sorted : sorted.slice(0, 10);
-        const cell = (r, c) => c === "cost" ? usd(r.cost) : c === "impl" ? (r.impl === null ? "–" : usd(r.impl)) : c === "pay" ? yrs(r.pay) : c === "year" ? r.year : typeof r[c] === "number" ? n0(r[c]) : esc(r[c]);
-        $("recSub").textContent = "Select a column heading to sort.";
-        $("recs").innerHTML = rows.length ? `<table><thead><tr>${cols.map(([c, l, t]) => `<th class="${t ? "txt" : ""}" aria-sort="${c === key ? (dir < 0 ? "descending" : "ascending") : "none"}"><button type="button" data-k="${c}">${l}${c === key ? (dir < 0 ? " ▼" : " ▲") : ""}</button></th>`).join("")}</tr></thead><tbody>${
-            list.map(r => `<tr>${cols.map(([c, , t]) => `<td class="${t ? "txt" : ""}">${cell(r, c)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : '<p class="empty">No recommendations match these filters.</p>';
-        $("recs").querySelectorAll("th button").forEach(b => b.onclick = () => {
-            const k = b.dataset.k;
-            sort = { key: k, dir: k === key ? -dir : (["name", "type", "county", "status", "pay"].includes(k) ? 1 : -1) };
-            renderRecs();
-        });
-        $("more").hidden = rows.length <= 10;
-        $("more").textContent = open ? "Show top 10" : `Show all ${rows.length}`;
     }
 
     function renderMap() {
