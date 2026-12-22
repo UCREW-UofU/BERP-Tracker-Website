@@ -1,3 +1,31 @@
 # BERP Tracker Website
 
-Interactive results for the UCREW BERP grant.
+Site address once Pages is on: https://ucrew-uofu.github.io/BERP-Tracker-Website/
+
+Google Sheet -> GitHub Actions (1st of each month) -> `site_data.json` -> GitHub Pages.
+
+## Updating
+Edit the sheet. The site picks up changes on the 1st of the month.
+**Need it now?** Actions > **Update dashboard** > **Run workflow**.
+
+After adding reports, open the run's log:
+- `FIX`: the site keeps its old numbers until this is corrected in the sheet.
+- `CHECK`: published, but compare that row with the report.
+
+## Setup
+1. Sheet: Share > General access > **Anyone with the link: Viewer**.
+2. Repo: Settings > Secrets and variables > Actions > **New repository secret**, named `SHEET_ID`. The value is the part of the sheet's address between `/d/` and `/edit`.
+3. Repo: Settings > Pages > deploy from branch `main`, folder `/ (root)`.
+4. Actions > Update dashboard > Run workflow.
+
+No Google Cloud account or service key is needed.
+
+## What is public
+The site publishes each recommendation with its county, year and savings. Company names and report numbers stay in the sheet.
+Don't commit a copy of the sheet here.
+
+## Emissions
+Blank CO2 and NOx cells are calculated with the factors in `config.json`. The electric factors are medians of the original sheet's entries, not a published source.
+
+## Another program (for example, K-12)
+Copy this repo and the sheet, then change `config.json`, the logo and the `SHEET_ID` secret.

@@ -1,0 +1,10 @@
+{
+  "title": "BERP Interactive Dashboard",
+  "subtitle": "Energy assessment impact across Utah",
+  "factors": {
+    "electric_co2_lb_per_kwh": 1.196,
+    "electric_nox_lb_per_kwh": 0.000769,
+    "gas_co2_lb_per_mmbtu": 117.0,
+    "gas_nox_lb_per_mmbtu": 0.092
+  }
+}
