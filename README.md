@@ -25,7 +25,11 @@ The site publishes each recommendation with its county, year and savings. Compan
 Don't commit a copy of the sheet here.
 
 ## Emissions
-Blank CO2 and NOx cells are calculated with the factors in `config.json`. The electric factors are medians of the original sheet's entries, not a published source.
+CO2 and NOx come from the UCREW Air Quality Calculator. Paste the number columns of its AR Tracker table into the grey-headed columns of the Recommendations tab. The site shows gas plus the midpoint of electric low and high.
+Rows without calculator values are estimated with the backup factors in `config.json` and listed as `CHECK` in the log. When the air quality team updates the calculator's factors, update `config.json` too.
+
+## Savings
+Each recommendation is evaluated on its own, so combined savings can overlap and exceed a site's annual use. "Total identified" includes every recommendation, whatever its status.
 
 ## Another program (for example, K-12)
 Copy this repo and the sheet, then change `config.json`, the logo and the `SHEET_ID` secret.

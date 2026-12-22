@@ -14,8 +14,8 @@
 "kwh": 147161,
 "cost": 10697,
 "impl": 45926,
-"co2": 87.97,
-"nox": 113.25
+"co2": 91.88,
+"nox": 119.72
 },
 {
 "site": 0,
@@ -28,14 +28,14 @@
 "kwh": 0,
 "cost": 2450,
 "impl": 9720,
-"co2": 29.7,
-"nox": 46.7
+"co2": 30.04,
+"nox": 49.75
 },
 {
 "site": 0,
 "year": 2024,
 "county": "Weber",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Fans, pumps and motors",
 "name": "Replace Ahu Supply Fans",
 "gas": 0,
@@ -77,7 +77,7 @@
 "site": 0,
 "year": 2024,
 "county": "Weber",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Fans, pumps and motors",
 "name": "Install VFDs on Hot Water Distribution Pumps",
 "gas": 0,
@@ -91,7 +91,7 @@
 "site": 0,
 "year": 2024,
 "county": "Weber",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Fans, pumps and motors",
 "name": "Install VFDs on Hot Water Recirculation Pumps",
 "gas": 0,
@@ -113,7 +113,7 @@
 "cost": 545,
 "impl": 572,
 "co2": 2.13,
-"nox": 2.73
+"nox": 2.74
 },
 {
 "site": 0,
@@ -140,28 +140,28 @@
 "kwh": 0,
 "cost": 1070,
 "impl": 2290,
-"co2": 6.2,
-"nox": 9.75
+"co2": 6.25,
+"nox": 10.0
 },
 {
 "site": 1,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Process and other",
 "name": "Electric vehicle replacement",
 "gas": 497,
 "kwh": 0,
 "cost": 12640,
 "impl": 31790,
-"co2": 24.35,
-"nox": 28.22
+"co2": 24.68,
+"nox": 31.5
 },
 {
 "site": 1,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Lighting",
 "name": "Install daylight sensors",
 "gas": 0,
@@ -175,7 +175,7 @@
 "site": 1,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Lighting",
 "name": "Install occupancy sensors",
 "gas": 0,
@@ -189,7 +189,7 @@
 "site": 2,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Ventilation and heat recovery",
 "name": "Demand controlled ventillation",
 "gas": 0,
@@ -203,7 +203,7 @@
 "site": 2,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Solar and storage",
 "name": "Install solar PV",
 "gas": 0,
@@ -217,7 +217,7 @@
 "site": 2,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Controls and scheduling",
 "name": "Nightly temperature setback",
 "gas": 0,
@@ -231,63 +231,63 @@
 "site": 2,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Controls and scheduling",
 "name": "Thermostat reset",
 "gas": 0,
 "kwh": 150540,
 "cost": 6950,
 "impl": 7200,
-"co2": 90.02,
-"nox": 115.77
+"co2": 90.35,
+"nox": 115.9
 },
 {
 "site": 3,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Fans, pumps and motors",
 "name": "Install destratification fans",
 "gas": 1390,
 "kwh": -1350,
 "cost": 12940,
 "impl": 57090,
-"co2": 80.59,
-"nox": 126.88
+"co2": 81.78,
+"nox": 135.0
 },
 {
 "site": 3,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Building envelope",
 "name": "Install thermal curtain to isolate gym",
 "gas": 350,
 "kwh": 14420,
 "cost": 4310,
 "impl": 21080,
-"co2": 28.11,
-"nox": 42.7
+"co2": 28.33,
+"nox": 44.5
 },
 {
 "site": 3,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Building envelope",
 "name": "Install thermal curtain to isolate turf",
 "gas": 240,
 "kwh": 10020,
 "cost": 2990,
 "impl": 13970,
-"co2": 19.36,
-"nox": 29.58
+"co2": 19.52,
+"nox": 31.5
 },
 {
 "site": 3,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Building envelope",
 "name": "Install ceiling insulation",
 "gas": 0,
@@ -301,7 +301,7 @@
 "site": 3,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Lighting",
 "name": "LED replacement",
 "gas": 0,
@@ -371,7 +371,7 @@
 "site": 5,
 "year": 2025,
 "county": "Salt Lake",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Solar and storage",
 "name": "Install solar PV",
 "gas": 0,
@@ -392,8 +392,8 @@
 "kwh": 0,
 "cost": 4300,
 "impl": 3800,
-"co2": 26.32,
-"nox": 41.4
+"co2": 26.65,
+"nox": 44.0
 },
 {
 "site": 5,
@@ -413,7 +413,7 @@
 "site": 6,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Fans, pumps and motors",
 "name": "Install VFD on boiler circulation pumps",
 "gas": 0,
@@ -427,21 +427,21 @@
 "site": 6,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Heating and cooling equipment",
 "name": "Boiler replacement",
 "gas": 1080,
 "kwh": 0,
 "cost": 12650,
 "impl": 52800,
-"co2": 63.18,
-"nox": 99.36
+"co2": 64.0,
+"nox": 106.0
 },
 {
 "site": 6,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Lighting",
 "name": "Replace fluorescents with LEDs",
 "gas": 0,
@@ -455,21 +455,21 @@
 "site": 6,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Ventilation and heat recovery",
 "name": "Demand controlled venillation",
 "gas": 150,
 "kwh": 147800,
 "cost": 8100,
 "impl": 16080,
-"co2": 97.15,
-"nox": 127.8
+"co2": 97.28,
+"nox": 129.0
 },
 {
 "site": 6,
 "year": 2025,
 "county": "Utah",
-"status": "Not implementing",
+"status": "Not implemented",
 "type": "Heating and cooling equipment",
 "name": "Optimize chiller plant operaition",
 "gas": 0,
@@ -504,8 +504,8 @@
 "kwh": 3920,
 "cost": 1570,
 "impl": 9150,
-"co2": 23.56,
-"nox": 36.63
+"co2": 23.79,
+"nox": 38.87
 },
 {
 "site": 7,
@@ -574,8 +574,8 @@
 "kwh": 25810,
 "cost": 2010,
 "impl": 9880,
-"co2": 32.7,
-"nox": 48.71
+"co2": 32.9,
+"nox": 50.7
 },
 {
 "site": 8,
@@ -616,8 +616,8 @@
 "kwh": 6300,
 "cost": 1345,
 "impl": 3890,
-"co2": 23.25,
-"nox": 35.88
+"co2": 23.46,
+"nox": 37.91
 },
 {
 "site": 9,
@@ -672,8 +672,8 @@
 "kwh": 0,
 "cost": 12300,
 "impl": 150000,
-"co2": 144.5,
-"nox": 227.24
+"co2": 146.0,
+"nox": 242.0
 },
 {
 "site": 9,
@@ -686,8 +686,8 @@
 "kwh": 286200,
 "cost": 54580,
 "impl": 163750,
-"co2": 474.62,
-"nox": 696.98
+"co2": 478.0,
+"nox": 728.5
 },
 {
 "site": 9,
@@ -700,8 +700,8 @@
 "kwh": -1089226,
 "cost": 21800,
 "impl": 500000,
-"co2": 414.79,
-"nox": 838.58
+"co2": 422.75,
+"nox": 940.5
 },
 {
 "site": 10,
@@ -714,8 +714,8 @@
 "kwh": 293500,
 "cost": 33600,
 "impl": 93975,
-"co2": 436.66,
-"nox": 636.32
+"co2": 439.75,
+"nox": 663.0
 },
 {
 "site": 10,
@@ -724,12 +724,12 @@
 "status": "Identified",
 "type": "Retro-commissioning",
 "name": "Retro commissioning",
-"gas": 5190,
-"kwh": 286200,
-"cost": 54580,
-"impl": 163750,
-"co2": 474.62,
-"nox": 696.98
+"gas": 9210,
+"kwh": 512500,
+"cost": 63910,
+"impl": 191730,
+"co2": 851.75,
+"nox": 1297.5
 },
 {
 "site": 10,
@@ -756,8 +756,8 @@
 "kwh": -740650,
 "cost": 11800,
 "impl": 240000,
-"co2": 254.15,
-"nox": 524.8
+"co2": 263.0,
+"nox": 600.0
 },
 {
 "site": 11,
@@ -896,8 +896,8 @@
 "kwh": 0,
 "cost": 10100,
 "impl": 66700,
-"co2": 58.5,
-"nox": 92.0
+"co2": 59.0,
+"nox": 98.0
 },
 {
 "site": 12,
@@ -910,8 +910,8 @@
 "kwh": 100700,
 "cost": 30500,
 "impl": 91500,
-"co2": 180.96,
-"nox": 267.22
+"co2": 182.45,
+"nox": 279.7
 },
 {
 "site": 12,
@@ -924,8 +924,8 @@
 "kwh": 400000,
 "cost": 13500,
 "impl": 216000,
-"co2": 686.77,
-"nox": 1011.3
+"co2": 691.75,
+"nox": 1737.5
 },
 {
 "site": 13,
@@ -938,8 +938,8 @@
 "kwh": 0,
 "cost": 475,
 "impl": 10000,
-"co2": 3.63,
-"nox": 5.7
+"co2": 3.67,
+"nox": 6.08
 },
 {
 "site": 13,
@@ -952,8 +952,8 @@
 "kwh": 0,
 "cost": 1030,
 "impl": 4000,
-"co2": 7.84,
-"nox": 12.33
+"co2": 7.95,
+"nox": 25.0
 },
 {
 "site": 13,
@@ -966,8 +966,8 @@
 "kwh": 11960,
 "cost": 3190,
 "impl": 16000,
-"co2": 21.09,
-"nox": 31.11
+"co2": 21.27,
+"nox": 53.51
 },
 {
 "site": 13,
@@ -980,8 +980,8 @@
 "kwh": 55800,
 "cost": 1420,
 "impl": 75000,
-"co2": 64.04,
-"nox": 98.0
+"co2": 64.84,
+"nox": 185.98
 },
 {
 "site": 14,
@@ -994,8 +994,8 @@
 "kwh": 43080,
 "cost": 6350,
 "impl": 52000,
-"co2": 15.26,
-"nox": 23.45
+"co2": 2.68,
+"nox": 3.67
 },
 {
 "site": 14,
@@ -1022,8 +1022,8 @@
 "kwh": 45190,
 "cost": 1110,
 "impl": 200000,
-"co2": 66.97,
-"nox": 100.68
+"co2": 35.67,
+"nox": 52.6
 },
 {
 "site": 15,
@@ -1036,8 +1036,8 @@
 "kwh": 250000,
 "cost": 9500,
 "impl": 70000,
-"co2": 210.92,
-"nox": 288.34
+"co2": 211.75,
+"nox": 294.5
 },
 {
 "site": 15,
@@ -1064,8 +1064,8 @@
 "kwh": 200000,
 "cost": 7900,
 "impl": 256300,
-"co2": 309.14,
-"nox": 451.88
+"co2": 311.0,
+"nox": 472.0
 },
 {
 "site": 16,
@@ -1078,8 +1078,8 @@
 "kwh": 0,
 "cost": 13550,
 "impl": 17600,
-"co2": 124.61,
-"nox": 195.96
+"co2": 126.0,
+"nox": 209.0
 },
 {
 "site": 16,
@@ -1162,8 +1162,8 @@
 "kwh": 0,
 "cost": 30600,
 "impl": 550000,
-"co2": 281.38,
-"nox": 442.52
+"co2": 284.5,
+"nox": 472.0
 },
 {
 "site": 16,
@@ -1176,8 +1176,8 @@
 "kwh": 0,
 "cost": 6240,
 "impl": 101400,
-"co2": 57.33,
-"nox": 90.16
+"co2": 58.0,
+"nox": 96.1
 },
 {
 "site": 17,
@@ -1190,8 +1190,8 @@
 "kwh": 1000,
 "cost": 1120,
 "impl": 5500,
-"co2": 5.27,
-"nox": 8.12
+"co2": 5.33,
+"nox": 8.6
 },
 {
 "site": 17,
@@ -1204,8 +1204,8 @@
 "kwh": 30000,
 "cost": 4000,
 "impl": 165000,
-"co2": 21.78,
-"nox": 29.16
+"co2": 21.82,
+"nox": 29.57
 },
 {
 "site": 17,
@@ -1218,8 +1218,8 @@
 "kwh": -1183,
 "cost": 220,
 "impl": 3500,
-"co2": 1.58,
-"nox": 2.48
+"co2": 1.6,
+"nox": 2.65
 },
 {
 "site": 18,
@@ -1386,8 +1386,8 @@
 "kwh": 0,
 "cost": 4570,
 "impl": 10000,
-"co2": 51.48,
-"nox": 80.96
+"co2": 52.0,
+"nox": 86.3
 },
 {
 "site": 20,
@@ -1400,7 +1400,7 @@
 "kwh": 99150,
 "cost": 9310,
 "impl": 96600,
-"co2": 59.29,
+"co2": 59.42,
 "nox": 76.25
 },
 {
@@ -1414,7 +1414,7 @@
 "kwh": 38360,
 "cost": 3840,
 "impl": 10000,
-"co2": 22.94,
+"co2": 22.98,
 "nox": 29.5
 },
 {
@@ -1428,8 +1428,8 @@
 "kwh": 162790,
 "cost": 18540,
 "impl": 55620,
-"co2": 108.46,
-"nox": 142.67
+"co2": 108.75,
+"nox": 143.9
 },
 {
 "site": 20,
@@ -1442,8 +1442,8 @@
 "kwh": 0,
 "cost": 6160,
 "impl": 95000,
-"co2": 147.54,
-"nox": 232.02
+"co2": 149.0,
+"nox": 247.0
 },
 {
 "site": 20,
@@ -1456,8 +1456,8 @@
 "kwh": 610180,
 "cost": 63350,
 "impl": 608000,
-"co2": 364.89,
-"nox": 469.23
+"co2": 363.75,
+"nox": 469.0
 },
 {
 "site": 21,
@@ -1498,8 +1498,8 @@
 "kwh": 37804,
 "cost": 7390,
 "impl": 22170,
-"co2": 41.09,
-"nox": 58.17
+"co2": 41.3,
+"nox": 88.0
 },
 {
 "site": 22,
@@ -1512,8 +1512,8 @@
 "kwh": 0,
 "cost": 1210,
 "impl": 7000,
-"co2": 8.19,
-"nox": 12.88
+"co2": 8.3,
+"nox": 26.1
 },
 {
 "site": 22,
@@ -1540,8 +1540,8 @@
 "kwh": 12000,
 "cost": 7380,
 "impl": 40000,
-"co2": 49.29,
-"nox": 75.45
+"co2": 49.77,
+"nox": 143.21
 },
 {
 "site": 23,
@@ -1554,8 +1554,8 @@
 "kwh": -18463,
 "cost": 20,
 "impl": 20000,
-"co2": 7.35,
-"nox": 14.78
+"co2": 7.58,
+"nox": 44.5
 },
 {
 "site": 24,
@@ -1624,8 +1624,8 @@
 "kwh": 225000,
 "cost": 39400,
 "impl": 118000,
-"co2": 280.8,
-"nox": 403.02
+"co2": 282.5,
+"nox": 418.0
 },
 {
 "site": 25,
@@ -1666,8 +1666,8 @@
 "kwh": 0,
 "cost": -1100,
 "impl": 30000,
-"co2": 134.55,
-"nox": 211.6
+"co2": 135.5,
+"nox": 316.0
 },
 {
 "site": 26,
@@ -1680,8 +1680,8 @@
 "kwh": 10200,
 "cost": 2240,
 "impl": 11195,
-"co2": 12.62,
-"nox": 18.23
+"co2": 12.7,
+"nox": 29.59
 },
 {
 "site": 26,
@@ -1694,8 +1694,8 @@
 "kwh": 1140,
 "cost": 1000,
 "impl": 5350,
-"co2": 5.95,
-"nox": 9.16
+"co2": 6.03,
+"nox": 9.7
 },
 {
 "site": 26,
@@ -1708,8 +1708,8 @@
 "kwh": 40600,
 "cost": 1900,
 "impl": 200000,
-"co2": 59.38,
-"nox": 86.45
+"co2": 59.62,
+"nox": 113.65
 },
 {
 "site": 27,
@@ -1722,8 +1722,8 @@
 "kwh": 16700,
 "cost": 5300,
 "impl": 1200,
-"co2": 27.52,
-"nox": 40.45
+"co2": 27.73,
+"nox": 42.24
 },
 {
 "site": 27,
@@ -1750,8 +1750,8 @@
 "kwh": 1080,
 "cost": 270,
 "impl": 900,
-"co2": 1.23,
-"nox": 1.75
+"co2": 1.24,
+"nox": 1.81
 },
 {
 "site": 28,
@@ -1778,8 +1778,8 @@
 "kwh": 100560,
 "cost": 14950,
 "impl": 44848,
-"co2": 73.67,
-"nox": 98.49
+"co2": 73.8,
+"nox": 99.9
 },
 {
 "site": 28,
@@ -1820,8 +1820,8 @@
 "kwh": 0,
 "cost": 2500,
 "impl": 180000,
-"co2": 153.33,
-"nox": 241.13
+"co2": 155.0,
+"nox": 257.0
 },
 {
 "site": 28,
@@ -1848,8 +1848,8 @@
 "kwh": 0,
 "cost": 1380,
 "impl": 1000,
-"co2": 9.36,
-"nox": 14.72
+"co2": 9.45,
+"nox": 15.7
 },
 {
 "site": 29,
@@ -1862,8 +1862,8 @@
 "kwh": 0,
 "cost": 1230,
 "impl": 7680,
-"co2": 2.46,
-"nox": 3.86
+"co2": 2.48,
+"nox": 4.12
 },
 {
 "site": 29,
@@ -1876,8 +1876,8 @@
 "kwh": 16440,
 "cost": 2350,
 "impl": 7050,
-"co2": 13.34,
-"nox": 18.13
+"co2": 13.38,
+"nox": 18.49
 },
 {
 "site": 29,
@@ -1904,8 +1904,8 @@
 "kwh": 0,
 "cost": 120,
 "impl": 100,
-"co2": 0.58,
-"nox": 0.92
+"co2": 0.59,
+"nox": 0.98
 },
 {
 "site": 29,
@@ -1918,8 +1918,8 @@
 "kwh": -60368,
 "cost": 1790,
 "impl": 32834,
-"co2": 22.04,
-"nox": 44.91
+"co2": 22.95,
+"nox": 50.95
 },
 {
 "site": 30,
@@ -1932,8 +1932,8 @@
 "kwh": 170000,
 "cost": 34000,
 "impl": 105000,
-"co2": 206.8,
-"nox": 296.4
+"co2": 207.5,
+"nox": 219.0
 },
 {
 "site": 30,
@@ -1974,8 +1974,8 @@
 "kwh": 0,
 "cost": 7700,
 "impl": 117000,
-"co2": 45.16,
-"nox": 71.02
+"co2": 45.5,
+"nox": 37.8
 },
 {
 "site": 31,
@@ -1988,8 +1988,8 @@
 "kwh": 0,
 "cost": 4300,
 "impl": 9200,
-"co2": 29.72,
-"nox": 46.74
+"co2": 30.05,
+"nox": 49.8
 },
 {
 "site": 31,
@@ -2002,8 +2002,8 @@
 "kwh": 0,
 "cost": 1300,
 "impl": 11200,
-"co2": 12.87,
-"nox": 20.24
+"co2": 13.0,
+"nox": 21.6
 },
 {
 "site": 31,
@@ -2030,8 +2030,8 @@
 "kwh": 13610,
 "cost": 1310,
 "impl": 10190,
-"co2": 18.65,
-"nox": 27.02
+"co2": 18.77,
+"nox": 28.06
 },
 {
 "site": 32,
@@ -2044,8 +2044,8 @@
 "kwh": 500,
 "cost": 250,
 "impl": 7000,
-"co2": 1.53,
-"nox": 2.32
+"co2": 1.54,
+"nox": 2.44
 },
 {
 "site": 32,
@@ -2058,8 +2058,8 @@
 "kwh": 2360,
 "cost": 440,
 "impl": 7270,
-"co2": 2.64,
-"nox": 3.75
+"co2": 2.65,
+"nox": 3.88
 },
 {
 "site": 32,
@@ -2086,8 +2086,8 @@
 "kwh": 24780,
 "cost": 4300,
 "impl": 150790,
-"co2": 27.11,
-"nox": 38.42
+"co2": 27.27,
+"nox": 39.7
 },
 {
 "site": 33,
@@ -2100,8 +2100,8 @@
 "kwh": 30780,
 "cost": 1910,
 "impl": 3880,
-"co2": 23.69,
-"nox": 31.98
+"co2": 23.77,
+"nox": 32.52
 },
 {
 "site": 33,
@@ -2114,8 +2114,8 @@
 "kwh": 25650,
 "cost": 3400,
 "impl": 13600,
-"co2": 21.2,
-"nox": 28.95
+"co2": 21.25,
+"nox": 29.55
 },
 {
 "site": 34,
@@ -2128,8 +2128,8 @@
 "kwh": 1115000,
 "cost": 116000,
 "impl": 348000,
-"co2": 833.3,
-"nox": 1120.6
+"co2": 835.0,
+"nox": 1385.0
 },
 {
 "site": 34,
@@ -2142,8 +2142,8 @@
 "kwh": 420000,
 "cost": 48000,
 "impl": 200000,
-"co2": 332.9,
-"nox": 451.8
+"co2": 334.0,
+"nox": 584.0
 },
 {
 "site": 34,
@@ -2170,8 +2170,8 @@
 "kwh": 300000,
 "cost": 25000,
 "impl": 62000,
-"co2": 199.97,
-"nox": 262.7
+"co2": 200.2,
+"nox": 295.7
 },
 {
 "site": 34,
@@ -2198,8 +2198,8 @@
 "kwh": 17500,
 "cost": 3600,
 "impl": 11000,
-"co2": 14.57,
-"nox": 19.91
+"co2": 14.62,
+"nox": 20.33
 },
 {
 "site": 35,
@@ -2212,8 +2212,8 @@
 "kwh": 34600,
 "cost": 5700,
 "impl": 4800,
-"co2": 27.14,
-"nox": 36.77
+"co2": 27.2,
+"nox": 37.45
 },
 {
 "site": 35,
@@ -2268,8 +2268,8 @@
 "kwh": 11500,
 "cost": 1070,
 "impl": 1600,
-"co2": 9.79,
-"nox": 13.46
+"co2": 9.82,
+"nox": 13.77
 },
 {
 "site": 36,
@@ -2282,8 +2282,8 @@
 "kwh": -14000,
 "cost": 400,
 "impl": 53600,
-"co2": 5.68,
-"nox": 11.3
+"co2": 5.84,
+"nox": 12.72
 },
 {
 "site": 37,
@@ -2310,8 +2310,8 @@
 "kwh": 175407,
 "cost": 13800,
 "impl": 53800,
-"co2": 153.48,
-"nox": 211.34
+"co2": 153.85,
+"nox": 248.7
 },
 {
 "site": 37,
@@ -2338,8 +2338,8 @@
 "kwh": 26000,
 "cost": 2870,
 "impl": 1000,
-"co2": 20.82,
-"nox": 28.28
+"co2": 20.9,
+"nox": 28.82
 },
 {
 "site": 37,
@@ -2366,8 +2366,8 @@
 "kwh": 0,
 "cost": 10000,
 "impl": 2000,
-"co2": 23.98,
-"nox": 37.72
+"co2": 24.15,
+"nox": 20.1
 },
 {
 "site": 38,
@@ -2380,8 +2380,8 @@
 "kwh": 120000,
 "cost": 15000,
 "impl": 45000,
-"co2": 83.4,
-"nox": 110.5
+"co2": 83.5,
+"nox": 101.9
 },
 {
 "site": 38,
@@ -2394,8 +2394,8 @@
 "kwh": 530,
 "cost": 730,
 "impl": 100,
-"co2": 3.24,
-"nox": 5.01
+"co2": 3.26,
+"nox": 2.86
 },
 {
 "site": 38,
@@ -2408,8 +2408,8 @@
 "kwh": 0,
 "cost": 5400,
 "impl": 6200,
-"co2": 45.05,
-"nox": 70.84
+"co2": 43.05,
+"nox": 35.8
 }
 ]
 }

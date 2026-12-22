@@ -163,9 +163,17 @@
         /* Totals */
         .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); margin-bottom: var(--space-lg); }
         .tile { background: var(--white); padding: var(--space-md) var(--space-lg); border-radius: var(--radius); box-shadow: var(--shadow); }
-        .tile.lead { border-top: 4px solid var(--utah-red); }
+        .heroes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-md); }
+        .hero { background: var(--white); padding: var(--space-lg); border-radius: var(--radius); box-shadow: var(--shadow); border-top: 4px solid var(--dark-grey); }
+        .hero.lead { border-top-color: var(--utah-red); }
+        .hero b { display: block; font-size: 2.6em; line-height: 1.15; }
+        .hero.lead b { color: var(--utah-red); }
+        .hero span { color: var(--mid-grey); }
+        .track { height: 8px; margin-top: var(--space-md); background: #f0d4d4; border-radius: 4px; overflow: hidden; }
+        .track div { height: 100%; min-width: 2px; background: var(--utah-red); }
+        .tiles-note { font-size: 0.92em; margin-bottom: var(--space-sm); }
+        .tiles-note:empty { display: none; }
         .tile b { display: block; font-size: 1.7em; line-height: 1.25; }
-        .tile.lead b { color: var(--utah-red); }
         .tile span { font-size: 0.88em; color: var(--mid-grey); }
 
         #utahMap { height: 520px; }
@@ -191,6 +199,8 @@
             .grid { grid-template-columns: minmax(0, 1fr); }
             .tiles { grid-template-columns: 1fr 1fr; }
             .tile { padding: var(--space-md); }
+            .heroes { grid-template-columns: 1fr; }
+            .hero b { font-size: 2em; }
             .tile b { font-size: 1.35em; }
             .header-content { flex-direction: column; text-align: center; }
             .logo-container { justify-content: center; width: auto; }
@@ -225,13 +235,15 @@
         <div class="control-group"><label for="fCounty">County</label><select id="fCounty"><option value="">All counties</option></select></div>
         <div class="control-group"><label for="fStatus">Status</label>
             <select id="fStatus">
-                <option value="">All active</option>
-                <option>Identified</option><option>In Progress</option><option>Implemented</option><option>Not implementing</option>
+                <option value="">All statuses</option>
+                <option>Identified</option><option>In Progress</option><option>Implemented</option><option>Not implemented</option>
             </select></div>
         <div class="control-group"><label for="fType">Measure type</label><select id="fType"><option value="">All types</option></select></div>
         <button id="reset" type="button">Reset</button>
     </section>
 
+    <section class="heroes" id="heroes" aria-live="polite"></section>
+    <p class="tiles-note" id="tilesNote"></p>
     <section class="tiles" id="tiles" aria-live="polite"><div class="tile">Loading…</div></section>
 
     <div class="grid">
@@ -241,7 +253,7 @@
     <section class="card"><h2>Recommendations</h2><p class="sub" id="recSub"></p><div class="scroll" id="recs"></div><button class="more" id="more" type="button" hidden></button></section>
 
     <footer class="footer">Sheet last checked: <span id="checked"></span><br>
-        Savings are engineering estimates per year. "All active" leaves out recommendations marked Not implementing.</footer>
+        Savings are engineering estimates. Each recommendation is evaluated on its own, so savings can overlap when several are done at one site.</footer>
 </div>
 
 <script>
@@ -265,7 +277,7 @@
         const b = a.filter(r => r.impl !== null), s = sum(b, "cost");
         return b.length && s > 0 ? sum(b, "impl") / s : null;
     }
-    let ALL = [], rows = [], assessed = 0, sort = { key: null, dir: -1 }, open = false;
+    let ALL = [], rows = [], match = [], sort = { key: null, dir: -1 }, open = false;
 
     fetch("site_data.json", { cache: "no-cache" })
         .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -286,18 +298,23 @@
 
     function render() {
         const y = $("fYear").value, c = $("fCounty").value, s = $("fStatus").value, t = $("fType").value;
-        const match = ALL.filter(r => (!y || r.year == y) && (!c || r.county === c) && (!t || r.type === t));
-        rows = match.filter(r => s ? r.status === s : r.status !== "Not implementing");
-        // "All active" still counts every assessment, including ones where nothing went ahead
-        assessed = new Set((s ? rows : match).map(r => r.site)).size;
+        match = ALL.filter(r => (!y || r.year == y) && (!c || r.county === c) && (!t || r.type === t));
+        rows = s ? match.filter(r => r.status === s) : match;
         renderTiles(); renderTypes(); renderRecs(); renderMap();
     }
 
     function renderTiles() {
         const tile = (v, l, c = "") => `<div class="tile ${c}"><b>${v}</b><span>${l}</span></div>`;
+        const st = $("fStatus").value, total = sum(match, "cost"), done = match.filter(r => r.status === "Implemented"), got = sum(done, "cost");
+        const pct = total > 0 ? got / total * 100 : 0;
+        $("heroes").innerHTML =
+            `<div class="hero lead"><b>${usd(total)}</b><span>total identified savings per year</span></div>
+             <div class="hero"><b>${usd(got)}</b><span>confirmed implemented so far, per year (${pct > 0 && pct < 1 ? "under 1" : pct.toFixed(0)}% of identified)</span>
+             <div class="track" aria-hidden="true"><div style="width:${Math.min(pct, 100)}%"></div></div></div>`;
+        $("tilesNote").textContent = st ? `Figures below: ${st} only, ${usd(sum(rows, "cost"))} in savings per year.` : "";
         $("tiles").innerHTML =
-            tile(usd(sum(rows, "cost")), "cost savings per year", "lead") + tile(yrs(payback(rows)), "average payback") +
-            tile(n0(assessed), "assessments") + tile(n0(rows.length), $("fStatus").value ? "recommendations" : "active recommendations") +
+            tile(n0(new Set(rows.map(r => r.site)).size), "assessments") + tile(n0(rows.length), "recommendations") +
+            tile(usd(sum(rows, "impl")), "cost to implement") + tile(yrs(payback(rows)), "average payback") +
             tile(n0(sum(rows, "kwh")), "kWh per year") + tile(n0(sum(rows, "gas")), "MMBtu gas per year") +
             tile(n0(sum(rows, "co2")), "tons CO₂ per year") + tile(n0(sum(rows, "nox")), "lb NOₓ per year");
     }
