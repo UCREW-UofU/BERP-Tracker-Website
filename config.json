@@ -1,10 +1,11 @@
 {
   "title": "BERP Interactive Dashboard",
   "subtitle": "Energy assessment impact across Utah",
+  "factors_note": "Backup only, for rows with no calculator values. From the June 2025 Air Quality Calculator: midpoint of eGRID NWPP 2023 and AVERT Northwest 2023; small uncontrolled gas boiler.",
   "factors": {
     "electric_co2_lb_per_kwh": 1.196,
     "electric_nox_lb_per_kwh": 0.000769,
-    "gas_co2_lb_per_mmbtu": 117.0,
-    "gas_nox_lb_per_mmbtu": 0.092
+    "gas_co2_lb_per_mmbtu": 118.353,
+    "gas_nox_lb_per_mmbtu": 0.09804
   }
 }

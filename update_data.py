@@ -12,7 +12,6 @@ import os
 import re
 import sys
 import urllib.request
-from collections import defaultdict
 from datetime import date, datetime
 
 import openpyxl
@@ -21,11 +20,16 @@ COUNTIES = ["Beaver", "Box Elder", "Cache", "Carbon", "Daggett", "Davis", "Duche
             "Emery", "Garfield", "Grand", "Iron", "Juab", "Kane", "Millard", "Morgan",
             "Piute", "Rich", "Salt Lake", "San Juan", "Sanpete", "Sevier", "Summit",
             "Tooele", "Uintah", "Utah", "Wasatch", "Washington", "Wayne", "Weber"]
-STATUSES = ["Identified", "In Progress", "Implemented", "Not implementing"]
+STATUSES = ["Identified", "In Progress", "Implemented", "Not implemented"]
 SITE_COLS = ["Report number", "County", "Assessment date"]
 REC_COLS = ["Report number", "Recommendation", "Measure type", "Status", "Gas savings (MMBtu/yr)",
             "Electric savings (kWh/yr)", "Cost savings ($/yr)", "Implementation cost ($)"]
-CO2, NOX = "CO2 savings (tons/yr)", "NOx savings (lb/yr)"
+MONEY_COLS = REC_COLS[4:]
+# Pasted from the AR Tracker table in the Air Quality Calculator: gas, electric low, electric high (lb/yr)
+CO2_COLS = ["Gas Equivalent CO2 Savings (lb/yr)", "Electricity Equivalent CO2 Savings - LOW (lb/year)",
+            "Electricity Equivalent CO2 Savings - HIGH (lb/year)"]
+NOX_COLS = ["Gas NOx Savings (lb/yr)", "Electricity NOx Savings LOW (lb/yr)",
+            "Electricity NOx Savings HIGH (lb/yr)"]
 
 
 def download():
@@ -92,6 +96,14 @@ def build(wb, cfg):
             fix.append(f"{where}: '{col}' is not a number")
             return None
 
+    def pollutant(where, r, cols):
+        """Gas value plus the midpoint of electric low and high; None if any is blank."""
+        v = []
+        for c in cols:
+            # Excel shows #VALUE! for negative electric savings; treat it as blank
+            v.append(None if text(r.get(c)).startswith("#") else num(where, r, c))
+        return None if None in v else v[0] + (v[1] + v[2]) / 2
+
     for n, r in table(wb, "Assessments", SITE_COLS):
         w, rid = f"Assessments row {n}", text(r["Report number"]).upper()
         c = counties.get(re.sub(r" county$", "", text(r["County"]).lower()))
@@ -104,12 +116,10 @@ def build(wb, cfg):
             fix.append(f"{w}: County is not a Utah county")
         if not y or not 2000 <= y <= 2100:
             fix.append(f"{w}: Assessment date is not a date like 9/30/2026")
-        sites[rid] = {"county": c, "year": y, "row": n, "id": len(sites),
-                      "gas": num(w, r, "Annual gas use (MMBtu/yr)"),
-                      "kwh": num(w, r, "Annual electricity use (kWh/yr)")}
+        sites[rid] = {"county": c, "year": y, "row": n, "id": len(sites)}
 
-    seen, saved = {}, defaultdict(lambda: {"gas": 0.0, "kwh": 0.0})
-    for n, r in table(wb, "Recommendations", REC_COLS):
+    seen, used = {}, set()
+    for n, r in table(wb, "Recommendations", REC_COLS + CO2_COLS + NOX_COLS):
         w, rid = f"Recommendations row {n}", text(r["Report number"]).upper()
         st = statuses.get(text(r["Status"]).lower())
         site = sites.get(rid)
@@ -123,33 +133,33 @@ def build(wb, cfg):
         kind = text(r["Measure type"])
         if not kind:
             check.append(f"{w}: Measure type is empty, shown as Process and other")
-        gas, kwh, cost, impl = (num(w, r, c) for c in REC_COLS[4:])
+        gas, kwh, cost, impl = (num(w, r, c) for c in MONEY_COLS)
         if cost is None:
             check.append(f"{w}: Cost savings is empty, counted as 0")
         gas, kwh, cost = gas or 0, kwh or 0, cost or 0
-        co2, nox = num(w, r, CO2), num(w, r, NOX)
-        if co2 is None:
-            co2 = (gas * f["gas_co2_lb_per_mmbtu"] + kwh * f["electric_co2_lb_per_kwh"]) / 2000
-        if nox is None:
-            nox = gas * f["gas_nox_lb_per_mmbtu"] + kwh * f["electric_nox_lb_per_kwh"]
+        co2_est = gas * f["gas_co2_lb_per_mmbtu"] + kwh * f["electric_co2_lb_per_kwh"]
+        nox_est = gas * f["gas_nox_lb_per_mmbtu"] + kwh * f["electric_nox_lb_per_kwh"]
+        co2, nox = pollutant(w, r, CO2_COLS), pollutant(w, r, NOX_COLS)
+        if (co2 is None or nox is None) and (gas or kwh):
+            check.append(f"{w}: calculator values are missing or incomplete, CO2 and NOx estimated")
+        elif co2 is not None and abs(co2 - co2_est) > max(0.15 * abs(co2_est), 2000):
+            check.append(f"{w}: CO2 doesn't fit this row's gas and electric savings, check the paste")
+        co2 = co2_est if co2 is None else co2
+        nox = nox_est if nox is None else nox
         key = (gas, kwh, cost, impl)
         if cost and key in seen and seen[key][1] != rid:
             check.append(f"{w}: same numbers as row {seen[key][0]} at another site")
         seen.setdefault(key, (n, rid))
         if site is None:
             continue
-        saved[rid]["gas"] += gas
-        saved[rid]["kwh"] += kwh
+        used.add(rid)
         recs.append({"site": site["id"], "year": site["year"], "county": site["county"], "status": st,
                      "type": kind or "Process and other", "name": name[:1].upper() + name[1:],
                      "gas": round(gas), "kwh": round(kwh), "cost": round(cost),
                      "impl": None if impl is None else round(impl),
-                     "co2": round(co2, 2), "nox": round(nox, 2)})
+                     "co2": round(co2 / 2000, 2), "nox": round(nox, 2)})
     for rid, s in sites.items():
-        for k, label in (("gas", "gas"), ("kwh", "electric")):
-            if s[k] and saved[rid][k] > s[k]:
-                check.append(f"Assessments row {s['row']}: combined {label} savings exceed annual use")
-        if rid not in saved:
+        if rid not in used:
             check.append(f"Assessments row {s['row']}: no recommendations listed")
     if not recs:
         fix.append("Recommendations: no rows found")
